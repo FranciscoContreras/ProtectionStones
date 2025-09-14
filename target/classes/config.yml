@@ -1,0 +1,95 @@
+settings:
+  language: en_US
+  debug: false
+  # If true, regions extend from world minY to maxY; otherwise limited to blockY +/- radiusY
+  vertical_world: true
+  # Show region outline when placing a stone
+  show_outline_on_place: true
+  # Default outline display seconds
+  outline_seconds: 8
+
+# Database configuration
+storage:
+  type: sqlite # sqlite or mysql
+  sqlite:
+    file: plugins/ProtectionStones/data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: protectionstones
+    username: root
+    password: password
+    pool:
+      maximumPoolSize: 10
+      minimumIdle: 2
+      connectionTimeoutMs: 10000
+
+# WorldGuard flags to set on created regions
+flags:
+  # Example: passthrough: deny, pvp: deny
+  passthrough: deny
+  pvp: deny
+
+# Define protection blocks and their attributes
+blocks:
+  # key is the ID used for permissions/limits: protectionstones.place.<key>
+  diamond_ore:
+    material: DIAMOND_ORE
+    radius:
+      x: 16
+      y: 16
+      z: 16
+    price: 0.0 # requires Vault if > 0
+    max_per_player: 2
+    display_name: "Diamond Protection Stone"
+    recipe:
+      enabled: true
+      shape:
+        - "DDD"
+        - "DOD"
+        - "DDD"
+      ingredients:
+        D: DIAMOND
+        O: OBSIDIAN
+  emerald_block:
+    material: EMERALD_BLOCK
+    radius:
+      x: 32
+      y: 32
+      z: 32
+    price: 1000.0
+    max_per_player: 1
+    display_name: "Emerald Protection Stone"
+    recipe:
+      enabled: true
+      shape:
+        - "EEE"
+        - "ESE"
+        - "EEE"
+      ingredients:
+        E: EMERALD
+        S: STONE
+
+# GUI settings
+ui:
+  title: "Protection Stones"
+  size: 54
+  items:
+    members:
+      slot: 20
+      material: PLAYER_HEAD
+      name: "Members"
+      lore:
+        - "Add or remove members"
+    flags:
+      slot: 24
+      material: REDSTONE_TORCH
+      name: "Flags"
+      lore:
+        - "Toggle region flags"
+    show_region:
+      slot: 40
+      material: GLOWSTONE_DUST
+      name: "Show Region"
+      lore:
+        - "Visualize the protected area"

@@ -1,0 +1,29 @@
+name: ProtectionStones
+main: com.example.protectionstones.ProtectionStonesPlugin
+version: 0.1.0-SNAPSHOT
+api-version: '1.21'
+authors: ["YourName"]
+depend: [WorldGuard, WorldEdit]
+softdepend: [Vault, ProtocolLib]
+commands:
+  ps:
+    description: ProtectionStones main command
+    usage: /ps
+    aliases: [protectionstones, protect]
+    permission: protectionstones.use
+permissions:
+  protectionstones.use:
+    description: Access to /ps commands
+    default: true
+  protectionstones.place.*:
+    description: Place any protection block type
+    default: false
+  protectionstones.bypass.limit:
+    description: Bypass placement limits
+    default: op
+  protectionstones.admin:
+    description: Admin permissions for ProtectionStones (includes reload)
+    default: op
+  protectionstones.reload:
+    description: Reload plugin configuration
+    default: op
